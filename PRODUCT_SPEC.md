@@ -248,7 +248,7 @@ Les champs exacts et les types doivent être finalisés dans les migrations SQL.
 | Lot | Contenu | Critères de sortie | Statut |
 | --- | --- | --- | --- |
 | 0 — Setup | Repo, Next.js, TypeScript, lint, env, CI basique, configuration centralisée du nom et de l'URL de base | App démarre localement ; README ; secrets absents du repo. | ✅ Terminé et vérifié — 03/11/2026 |
-| 1 — DB & auth | Migrations, Supabase, profils, rôles, RLS | Tests d'accès : visiteur/producteur/admin ; aucune fuite de données. | ✅ Code terminé et testé — 03/11/2026 · application sur le projet Supabase en attente |
+| 1 — DB & auth | Migrations, Supabase, profils, rôles, RLS | Tests d'accès : visiteur/producteur/admin ; aucune fuite de données. | ✅ Terminé — code testé le 03/11/2026, appliqué sur Supabase le 02/12/2026 |
 | 2 — Producteur | CRUD fiche, photos, catégories, points de vente, horaires, module de géocodage Géoplateforme + correction manuelle du marqueur | Producteur peut gérer plusieurs lieux, corriger leur position et prévisualiser ses pages. | ⏳ Prochain lot |
 | 3 — Pages publiques | URLs stables, fiches producteur et point de vente | Pages accessibles sans compte, métadonnées partageables. | À faire |
 | 4 — Carte & recherche | Carte, géoloc, recherche ville via géocodage, filtres, PostGIS | Résultats proches et filtres corrects ; fallback sans GPS ; ordre conforme au §10. | À faire |
@@ -384,5 +384,6 @@ Le MVP est réussi lorsque 10 à 20 producteurs pilotes peuvent gérer leurs fic
 - Les 3 migrations du Lot 1 ont été exécutées en un seul script dans le SQL Editor (base vide au préalable, vérifiée). Résultat : `categories = 11`, `tables_protegees = 10`. Elles ne sont pas inscrites dans l'historique de la CLI Supabase : avant un futur `supabase db push`, lancer `npx supabase migration repair --status applied 20261103150000 20261103150100 20261103150200`.
 - Auth > URL Configuration : Site URL `http://localhost:3000` ; Redirect URLs `http://localhost:3000/auth/confirmer` et `http://localhost:3000/**`. Les URL de production seront ajoutées au déploiement.
 - Modèles d'e-mail : **non modifiables sans SMTP personnalisé** (changement côté Supabase). L'e-mail par défaut, en anglais, utilise le flux `code` déjà géré par `/auth/confirmer`. Limite : le lien doit être ouvert dans le même navigateur que celui de la demande.
-- Compte administrateur : en attente du choix de l'adresse e-mail par Toméo.
+- Compte administrateur `tomeomaspro@gmail.com` créé par invitation (sans mot de passe), puis passé `admin` en SQL. Vérification : le profil a été créé **automatiquement** par le déclencheur d'inscription, ce qui confirme qu'il fonctionne sur le vrai projet.
+- Statut du Lot 1 : **appliqué et vérifié sur Supabase**. Reste ouvert : le test de bout en bout du lien magique, qui nécessite l'appli en ligne (début du Lot 2).
 

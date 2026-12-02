@@ -18,7 +18,7 @@ Une case n'est cochée que si elle a été **testée**.
 - [x] Critères de sortie vérifiés : l'app démarre en local, build OK, aucun secret dans le dépôt
 - [x] Dépôt poussé sur GitHub (`RichZkd601/Paysan-`, branche `main`)
 
-## Lot 1 — DB & auth ✅ terminé côté code (03/11/2026) — application sur Supabase à faire
+## Lot 1 — DB & auth ✅ terminé (code 03/11/2026, appliqué sur Supabase 02/12/2026)
 
 - [x] Migrations SQL versionnées : PostGIS, 10 tables du §8, index spatial GiST, contraintes
 - [x] Référentiel des 11 catégories du §4.1
@@ -37,7 +37,7 @@ Une case n'est cochée que si elle a été **testée**.
 - [x] Migrations appliquées sur le projet Supabase (02/12/2026, via SQL Editor) — 11 catégories, 10 tables protégées
 - [x] Auth > URL Configuration : Site URL + Redirect URLs locales
 - [ ] Modèle d'e-mail en français : nécessite un SMTP personnalisé (bloqué côté Supabase sans SMTP)
-- [ ] Créer le premier compte admin (adresse e-mail à confirmer par Toméo)
+- [x] Compte admin `tomeomaspro@gmail.com` créé (02/12/2026) ; profil auto-créé par le déclencheur, rôle admin vérifié
 - [ ] Test de bout en bout du lien magique sur le vrai projet (après les deux points ci-dessus)
 
 Limites connues :
@@ -48,6 +48,8 @@ Limites connues :
 - Pas encore de limitation de débit applicative sur les signalements (prévue au Lot 5) ; celle des e-mails de connexion est assurée par Supabase.
 
 ## Lot 2 — Espace producteur ⏳ prochain
+
+- [ ] Mise en ligne sur Vercel (URL de test) + ajout de l'URL dans Supabase > Redirect URLs, puis test réel du lien magique
 
 - [ ] Création / édition de la fiche (nom, description, catégories, contacts facultatifs)
 - [ ] Génération des slugs (unicité, collisions)
