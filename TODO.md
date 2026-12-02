@@ -34,8 +34,10 @@ Une case n'est cochée que si elle a été **testée**.
 - [x] Zones privées : 307 vers `/connexion` sans session ; `requireAdmin` côté serveur
 - [x] Job CI `database` (Postgres + PostGIS)
 - [x] CI GitHub verte sur `main` (jobs `check` et `database`) ; échec du Lot 0 (types de routes non générés) corrigé
-- [ ] **À faire par Toméo** : `supabase db push` sur le projet + réglages Auth (URL, modèle d'e-mail) — voir README
-- [ ] **À faire par Toméo** : créer le premier compte admin (SQL dans le README)
+- [x] Migrations appliquées sur le projet Supabase (02/12/2026, via SQL Editor) — 11 catégories, 10 tables protégées
+- [x] Auth > URL Configuration : Site URL + Redirect URLs locales
+- [ ] Modèle d'e-mail en français : nécessite un SMTP personnalisé (bloqué côté Supabase sans SMTP)
+- [ ] Créer le premier compte admin (adresse e-mail à confirmer par Toméo)
 - [ ] Test de bout en bout du lien magique sur le vrai projet (après les deux points ci-dessus)
 
 Limites connues :

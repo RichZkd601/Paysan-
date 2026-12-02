@@ -2,10 +2,14 @@
 
 *Cahier des charges produit, technique et MVP — source de vérité pour Claude Code*
 
-Version 1.3 — 3 novembre 2026
+Version 1.4 — 2 décembre 2026
 Nom de travail : **PAYSAN** (provisoire, ni domaine ni identité visuelle arrêtés)
 
-> **Changements depuis la v1.2**
+> **Changements depuis la v1.3**
+> - Base de données du Lot 1 appliquée sur le projet Supabase le 02/12/2026 (§18) ; projet hébergé en UE (Irlande).
+> - Supabase exige désormais un SMTP personnalisé pour modifier les e-mails : modèle par défaut utilisé en attendant (§15.2).
+>
+> **Changements v1.2 → v1.3**
 > - Lot 1 (DB & auth) terminé côté code et testé ; application sur le projet Supabase en attente (§12, §18).
 > - Décisions actées (§15.1) : connexion par lien magique, validation admin obligatoire avant publication, 4 types de points de vente, dépôt GitHub, projet Supabase.
 > - §8 : champs complémentaires ajoutés lors de l'écriture des migrations (détail sous le tableau).
@@ -291,7 +295,7 @@ Les champs exacts et les types doivent être finalisés dans les migrations SQL.
 | Validation avant publication | Oui : un producteur soumet (`pending_review`), seul un admin publie. Appliqué en base (non contournable par l'API) | 03/11/2026 |
 | Types de points de vente | `farm` (vente à la ferme), `market` (marché), `shop` (magasin / dépôt), `vending_machine` (distributeur) — liste du §4.1, extensible par migration | 03/11/2026 |
 | Dépôt de code | GitHub `RichZkd601/Paysan-`, branche `main` | 03/11/2026 |
-| Projet Supabase | `ivsaiyualnpjvhjgvkcs` ; clé publishable dans `.env.example` (publique par conception) | 03/11/2026 |
+| Projet Supabase | `ivsaiyualnpjvhjgvkcs`, région **West EU (Irlande)** (conforme RGPD) ; offre gratuite ; clé publishable dans `.env.example` (publique par conception) | 03/11/2026, région vérifiée le 02/12/2026 |
 
 ### 15.2 Décisions à ne pas inventer — à confirmer avant production
 
@@ -301,9 +305,9 @@ Les champs exacts et les types doivent être finalisés dans les migrations SQL.
 - Quel fournisseur de tuiles cartographiques, après vérification des licences, quotas et coûts.
 - Les producteurs peuvent-ils afficher un numéro de téléphone public ? Champ facultatif, choix explicite.
 - Les horaires exceptionnels sont-ils inclus dès MVP ou seulement horaires hebdomadaires + fermeture temporaire ? Recommandation : prévoir le modèle mais livrer le minimum.
-- Région du projet Supabase : à vérifier (recommandation : UE, pour le RGPD).
 - Un producteur peut-il modifier une fiche déjà publiée sans nouvelle validation ? Comportement actuel : oui (seuls les changements de statut sont contrôlés).
-- Fournisseur SMTP pour les e-mails de connexion avant l'ouverture publique.
+- Fournisseur SMTP (ex. Resend, Brevo) : **désormais indispensable** pour personnaliser l'e-mail de connexion (en français, lien `token_hash` utilisable sur un autre appareil) ; à mettre en place avant l'ouverture aux producteurs.
+- Offre gratuite Supabase : le projet est mis en pause après une période d'inactivité (constaté le 02/12/2026). Passage à l'offre payante à prévoir avant le lancement public.
 
 ## 16. Prompt de reprise pour chaque session Claude Code
 
@@ -373,3 +377,12 @@ Le MVP est réussi lorsque 10 à 20 producteurs pilotes peuvent gérer leurs fic
 - Le projet Supabase n'est pas joignable depuis l'environnement de développement : les migrations restent à appliquer (`npx supabase db push`) et les réglages Auth à faire dans le tableau de bord (voir README).
 - L'envoi réel des liens magiques n'a pas été testé de bout en bout.
 - Pas de limitation de débit applicative sur les signalements (prévue au Lot 5).
+
+#### Application sur le projet Supabase — 02/12/2026
+
+- Le projet était **en pause** (offre gratuite, inactivité) : relancé depuis le tableau de bord. Région confirmée : West EU (Irlande).
+- Les 3 migrations du Lot 1 ont été exécutées en un seul script dans le SQL Editor (base vide au préalable, vérifiée). Résultat : `categories = 11`, `tables_protegees = 10`. Elles ne sont pas inscrites dans l'historique de la CLI Supabase : avant un futur `supabase db push`, lancer `npx supabase migration repair --status applied 20261103150000 20261103150100 20261103150200`.
+- Auth > URL Configuration : Site URL `http://localhost:3000` ; Redirect URLs `http://localhost:3000/auth/confirmer` et `http://localhost:3000/**`. Les URL de production seront ajoutées au déploiement.
+- Modèles d'e-mail : **non modifiables sans SMTP personnalisé** (changement côté Supabase). L'e-mail par défaut, en anglais, utilise le flux `code` déjà géré par `/auth/confirmer`. Limite : le lien doit être ouvert dans le même navigateur que celui de la demande.
+- Compte administrateur : en attente du choix de l'adresse e-mail par Toméo.
+
